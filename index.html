@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ── Navigation bar: title + search form ── -->
+    <nav class="navbar">
+      <span class="navbar-title">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" fill="#fff"/>
+        </svg>
+        Weather App
+      </span>
+
+      <form class="search-form" id="searchForm">
+        <input
+          class="search-input"
+          id="cityInput"
+          type="text"
+          placeholder="Search city…"
+          autocomplete="off"
+          aria-label="City name"
+        />
+        <button class="search-btn" type="submit">Search</button>
+      </form>
+    </nav>
+
+    <!-- ── Bonus: search history quick-access buttons ── -->
+    <div id="historyBar" class="history-bar" aria-label="Recent searches"></div>
+
+    <!-- ── Dynamic content: hero + stats + forecast ── -->
+    <!-- script.js writes all weather content here -->
+    <div id="weatherContent">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <span>Fetching weather…</span>
+      </div>
+    </div>
+
+  </div><!-- /.app-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>

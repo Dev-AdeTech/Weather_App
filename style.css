@@ -1,0 +1,446 @@
+/* ============================================================
+   style.css  —  Weather App
+   Palette:
+     Navy   #1A3C5E  navbar
+     Teal   #2E86AB  hero, search button
+     White  #ffffff  stats / forecast panels
+     Mist   #f0f4f8  page background
+     Error  #c0392b  error banner
+   ============================================================ */
+
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 16px;
+}
+
+/* ============================================================
+   APP CARD
+   Desktop: wide card, centred on page
+   Mobile:  narrow card matching the provided mockup
+   ============================================================ */
+.app-wrapper {
+  width: 100%;
+  max-width: 680px;          /* wider desktop view */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.16);
+  background: #fff;
+}
+
+/* ============================================================
+   NAV BAR
+   Desktop: title + search side by side in one row
+   Mobile:  title on top row, search bar on second row
+   ============================================================ */
+.navbar {
+  background: #1A3C5E;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;         /* single row on desktop */
+}
+
+.navbar-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.navbar-title svg { flex-shrink: 0; }
+
+.search-form {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  min-width: 0;
+}
+
+.search-btn {
+  padding: 8px 16px;
+  background: #2E86AB;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.search-btn:hover { background: #1d6a8a; }
+
+/* ============================================================
+   BONUS: SEARCH HISTORY BAR
+   ============================================================ */
+.history-bar {
+  background: #1A3C5E;
+  padding: 0 20px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.history-bar:empty { display: none; }
+
+.history-chip {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.history-chip:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* ============================================================
+   HERO  —  current weather summary
+   Desktop: larger padding, bigger type
+   Mobile:  inset rounded card inside the navy wrapper area
+   ============================================================ */
+.hero {
+  background: #2E86AB;
+  padding: 32px 24px 28px;
+  text-align: center;
+  color: #fff;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+}
+
+/* ── BONUS: unit toggle sits top-right of hero ── */
+.unit-toggle {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.unit-toggle:hover { background: rgba(255, 255, 255, 0.35); }
+
+/* ── BONUS: animated weather icon ── */
+.hero-icon {
+  font-size: 52px;
+  line-height: 1;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.hero-icon.anim-sunny  { animation: spin-slow 8s linear infinite; }
+.hero-icon.anim-cloudy { animation: float 3s ease-in-out infinite; }
+.hero-icon.anim-rain   { animation: drip 1.2s ease-in-out infinite; }
+.hero-icon.anim-snow   { animation: drift 2.5s ease-in-out infinite; }
+.hero-icon.anim-storm  { animation: flash 1.5s ease-in-out infinite; }
+.hero-icon.anim-fog    { animation: fade-fog 3s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-7px); }
+}
+@keyframes drip {
+  0%, 100% { transform: translateY(0);   }
+  40%       { transform: translateY(6px); }
+  60%       { transform: translateY(3px); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(0);    }
+  50%       { transform: translateX(7px); }
+}
+@keyframes flash {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.4; }
+}
+@keyframes fade-fog {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1;   }
+}
+
+.hero-city {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.hero-temp {
+  font-size: 58px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.hero-desc {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   STATS ROW  —  humidity / wind / UV index
+   ============================================================ */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid #e8edf2;
+  background: #fff;
+}
+
+.stat-cell {
+  padding: 16px 10px;
+  text-align: center;
+  border-right: 1px solid #e8edf2;
+}
+
+.stat-cell:last-child { border-right: none; }
+
+.stat-label {
+  font-size: 11px;
+  color: #888;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1A3C5E;
+}
+
+/* ============================================================
+   5-DAY FORECAST
+   ============================================================ */
+.forecast-section {
+  background: #fff;
+  padding: 14px 0 6px;
+}
+
+.forecast-heading {
+  font-size: 11px;
+  font-weight: bold;
+  color: #888;
+  letter-spacing: 0.07em;
+  padding: 0 20px 10px;
+}
+
+.forecast-row {
+  display: flex;
+  align-items: center;
+  padding: 11px 20px;
+  border-top: 1px solid #f0f4f8;
+}
+
+.forecast-day {
+  flex: 1;
+  font-size: 14px;
+  font-weight: bold;
+  color: #1A3C5E;
+}
+
+.forecast-icon {
+  font-size: 22px;
+  width: 40px;
+  text-align: center;
+}
+
+.forecast-temps { text-align: right; }
+
+.forecast-high {
+  font-size: 14px;
+  font-weight: bold;
+  color: #1A3C5E;
+}
+
+.forecast-low {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* ============================================================
+   LOADING  &  ERROR STATES
+   ============================================================ */
+.loading-state,
+.error-state {
+  background: #2E86AB;
+  color: #fff;
+  text-align: center;
+  padding: 48px 24px;
+  font-size: 15px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin-slow 0.8s linear infinite;
+}
+
+.error-state { background: #c0392b; }
+.error-icon  { font-size: 30px; }
+
+/* ============================================================
+   MOBILE  —  ≤ 480px
+   Matches the provided mobile mockup exactly:
+     • Navbar stacks into two rows (title row + search row)
+     • Hero section gains rounded corners + side margin (inset card)
+     • Stats and forecast sections get matching side padding
+   ============================================================ */
+@media (max-width: 480px) {
+
+  body {
+    padding: 0;           /* card touches screen edges on mobile */
+    background: #1A3C5E; /* navy behind the inset hero card */
+    justify-content: flex-start;
+  }
+
+  .app-wrapper {
+    max-width: 100%;
+    border-radius: 0;     /* full-bleed card on mobile */
+    box-shadow: none;
+    min-height: 100vh;
+  }
+
+  /* ── Navbar: two-row stacked layout ── */
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px 12px;
+    gap: 10px;
+  }
+
+  .navbar-title {
+    font-size: 15px;
+  }
+
+  .search-form {
+    width: 100%;
+  }
+
+  .search-input {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .search-btn {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  /* ── History bar matches navbar padding ── */
+  .history-bar {
+    padding: 0 16px 10px;
+  }
+
+  /* ── Hero: inset rounded card with side margins ── */
+  .hero {
+    margin: 12px 12px 0;
+    border-radius: 12px;
+    padding: 24px 16px 20px;
+    min-height: 160px;
+  }
+
+  .hero-icon  { font-size: 42px; }
+  .hero-city  { font-size: 18px; }
+  .hero-temp  { font-size: 52px; }
+  .hero-desc  { font-size: 13px; }
+
+  /* ── Stats row: white panel with matching side margins ── */
+  .stats-row {
+    margin: 0 12px;
+    border-radius: 0 0 10px 10px;
+    border-bottom: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .stat-cell      { padding: 14px 8px; }
+  .stat-label     { font-size: 10px; }
+  .stat-value     { font-size: 15px; }
+
+  /* ── Forecast: white card below the navy section ── */
+  .forecast-section {
+    background: #f0f4f8;  /* slightly off-white to separate from stats */
+    padding: 16px 0 8px;
+  }
+
+  .forecast-heading {
+    padding: 0 16px 8px;
+    font-size: 11px;
+    color: #666;
+  }
+
+  .forecast-row {
+    background: #fff;
+    margin: 0 12px 6px;
+    border-radius: 8px;
+    border-top: none;
+    padding: 10px 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .forecast-day   { font-size: 14px; }
+  .forecast-icon  { font-size: 20px; width: 34px; }
+  .forecast-high  { font-size: 14px; }
+  .forecast-low   { font-size: 12px; }
+
+  /* ── Loading / error states match hero sizing ── */
+  .loading-state,
+  .error-state {
+    margin: 12px 12px 0;
+    border-radius: 12px;
+    padding: 40px 16px;
+    min-height: 160px;
+  }
+}
